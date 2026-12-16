@@ -24,12 +24,12 @@
 --
 -- Usage:
 --   -- Difference between bands
---   SELECT `cartobq.raquet.ST_BANDMATH`(r.band_1, r.band_2, '-', m.metadata, 0, 1)
+--   SELECT `carto-public-resources.raquet.ST_BANDMATH`(r.band_1, r.band_2, '-', m.metadata, 0, 1)
 --
 --   -- Ratio of bands (interleaved layout - same pixels column for both)
---   SELECT `cartobq.raquet.ST_BANDMATH`(r.pixels, r.pixels, '/', m.metadata, 0, 1)
+--   SELECT `carto-public-resources.raquet.ST_BANDMATH`(r.pixels, r.pixels, '/', m.metadata, 0, 1)
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.ST_BANDMATH`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.ST_BANDMATH`(
     band1 BYTES,
     band2 BYTES,
     op STRING,
@@ -41,9 +41,9 @@ RETURNS ARRAY<FLOAT64>
 LANGUAGE js
 OPTIONS (
     library = [
-        "gs://cartobq-raquet-libs/raquet_lib.js",
-        "gs://cartobq-raquet-libs/raquet_inflate.js",
-        "gs://cartobq-raquet-libs/jpeg_decoder.js"
+        "gs://carto-public-resources-raquet-libs/raquet_lib.js",
+        "gs://carto-public-resources-raquet-libs/raquet_inflate.js",
+        "gs://carto-public-resources-raquet-libs/jpeg_decoder.js"
     ]
 )
 AS r"""

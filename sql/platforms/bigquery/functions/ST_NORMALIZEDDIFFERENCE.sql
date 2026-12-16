@@ -21,12 +21,12 @@
 --   - WebP compression: NOT YET SUPPORTED
 --
 -- Usage:
---   SELECT `cartobq.raquet.ST_NORMALIZEDDIFFERENCE`(
+--   SELECT `carto-public-resources.raquet.ST_NORMALIZEDDIFFERENCE`(
 --       r.band_nir, r.band_red, m.metadata, 0, 1
 --   ) AS ndvi
 --   FROM raster_table r, metadata m
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.ST_NORMALIZEDDIFFERENCE`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.ST_NORMALIZEDDIFFERENCE`(
     band1 BYTES,
     band2 BYTES,
     metadata STRING,
@@ -37,9 +37,9 @@ RETURNS ARRAY<FLOAT64>
 LANGUAGE js
 OPTIONS (
     library = [
-        "gs://cartobq-raquet-libs/raquet_lib.js",
-        "gs://cartobq-raquet-libs/raquet_inflate.js",
-        "gs://cartobq-raquet-libs/jpeg_decoder.js"
+        "gs://carto-public-resources-raquet-libs/raquet_lib.js",
+        "gs://carto-public-resources-raquet-libs/raquet_inflate.js",
+        "gs://carto-public-resources-raquet-libs/jpeg_decoder.js"
     ]
 )
 AS r"""

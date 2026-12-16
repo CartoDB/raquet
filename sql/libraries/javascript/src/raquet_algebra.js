@@ -1274,7 +1274,7 @@ function bigQueryName(name, re, what) {
  * @param {object|string} planArg
  * @param {string[]} inputs     input table names ($a, $b, ...)
  * @param {string} outputTable
- * @param {string} dataset      dataset hosting the UDFs, e.g. 'cartobq.raquet' or 'carto'
+ * @param {string} dataset      dataset hosting the UDFs, e.g. 'carto-public-resources.raquet' or 'carto'
  */
 function buildBigQuerySql(planArg, inputs, outputTable, dataset) {
     const p = loadPlan(planArg);

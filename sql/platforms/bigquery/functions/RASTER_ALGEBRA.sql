@@ -5,7 +5,7 @@
 -- v0.5.0 per-tile statistics columns, metadata row at block = 0).
 --
 -- Usage:
---   CALL `cartobq.raquet.RASTER_ALGEBRA`(
+--   CALL `carto-public-resources.raquet.RASTER_ALGEBRA`(
 --     ['project.dataset.before', 'project.dataset.after'],   -- $a, $b
 --     '$b - $a',                                             -- expression
 --     'project.dataset.delta',                               -- output table
@@ -13,7 +13,7 @@
 --   );
 --
 --   -- NDVI on a single multi-band raster, plus a second output band
---   CALL `cartobq.raquet.RASTER_ALGEBRA`(
+--   CALL `carto-public-resources.raquet.RASTER_ALGEBRA`(
 --     ['project.dataset.sentinel2'],
 --     'ndvi = ($a.band_4 - $a.band_3) / ($a.band_4 + $a.band_3); mask = $a.band_4 > 1000',
 --     'project.dataset.sentinel2_ndvi', NULL);
@@ -35,14 +35,14 @@
 -- ---------------------------------------------------------------------------
 -- Planner: parses + validates the expression against the inputs' metadata
 -- ---------------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION `cartobq.raquet.__RASTER_ALGEBRA_PLAN`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.__RASTER_ALGEBRA_PLAN`(
     expression STRING,
     metadatas ARRAY<STRING>,
     options STRING
 )
 RETURNS STRING
 LANGUAGE js
-OPTIONS (library = ["gs://cartobq-raquet-libs/raquet_algebra.js"])
+OPTIONS (library = ["gs://carto-public-resources-raquet-libs/raquet_algebra.js"])
 AS r"""
     const plan = raquetAlgebraLib.plan(expression, metadatas, options);
     return JSON.stringify(plan);
@@ -53,13 +53,13 @@ AS r"""
 -- Returns NULL when every output pixel of the block is nodata.
 -- (INT64 is not allowed in JS UDF signatures, so count is FLOAT64.)
 -- ---------------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION `cartobq.raquet.__RASTER_ALGEBRA_BLOCK`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.__RASTER_ALGEBRA_BLOCK`(
     plan STRING,
     operands ARRAY<BYTES>
 )
 RETURNS ARRAY<STRUCT<data BYTES, count FLOAT64, min FLOAT64, max FLOAT64, sum FLOAT64, mean FLOAT64, stddev FLOAT64>>
 LANGUAGE js
-OPTIONS (library = ["gs://cartobq-raquet-libs/raquet_algebra.js"])
+OPTIONS (library = ["gs://carto-public-resources-raquet-libs/raquet_algebra.js"])
 AS r"""
     return raquetAlgebraLib.evalBlock(plan, operands);
 """;
@@ -68,7 +68,7 @@ AS r"""
 -- SQL builders. All identifiers are validated in JS; the plan is embedded as
 -- a base64 literal so no user text ever reaches the generated SQL verbatim.
 -- ---------------------------------------------------------------------------
-CREATE OR REPLACE FUNCTION `cartobq.raquet.__RASTER_ALGEBRA_SQL`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.__RASTER_ALGEBRA_SQL`(
     plan STRING,
     inputs ARRAY<STRING>,
     output_table STRING,
@@ -76,23 +76,23 @@ CREATE OR REPLACE FUNCTION `cartobq.raquet.__RASTER_ALGEBRA_SQL`(
 )
 RETURNS STRING
 LANGUAGE js
-OPTIONS (library = ["gs://cartobq-raquet-libs/raquet_algebra.js"])
+OPTIONS (library = ["gs://carto-public-resources-raquet-libs/raquet_algebra.js"])
 AS r"""
     return raquetAlgebraLib.buildBigQuerySql(plan, inputs, output_table, udf_dataset);
 """;
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.__RASTER_ALGEBRA_STATS_SQL`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.__RASTER_ALGEBRA_STATS_SQL`(
     plan STRING,
     output_table STRING
 )
 RETURNS STRING
 LANGUAGE js
-OPTIONS (library = ["gs://cartobq-raquet-libs/raquet_algebra.js"])
+OPTIONS (library = ["gs://carto-public-resources-raquet-libs/raquet_algebra.js"])
 AS r"""
     return raquetAlgebraLib.buildBigQueryStatsSql(plan, output_table);
 """;
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.__RASTER_ALGEBRA_METADATA_INSERT_SQL`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.__RASTER_ALGEBRA_METADATA_INSERT_SQL`(
     plan STRING,
     stats STRING,
     inputs ARRAY<STRING>,
@@ -100,7 +100,7 @@ CREATE OR REPLACE FUNCTION `cartobq.raquet.__RASTER_ALGEBRA_METADATA_INSERT_SQL`
 )
 RETURNS STRING
 LANGUAGE js
-OPTIONS (library = ["gs://cartobq-raquet-libs/raquet_algebra.js"])
+OPTIONS (library = ["gs://carto-public-resources-raquet-libs/raquet_algebra.js"])
 AS r"""
     return raquetAlgebraLib.buildBigQueryMetadataInsertSql(plan, stats, inputs, output_table);
 """;
@@ -108,7 +108,7 @@ AS r"""
 -- ---------------------------------------------------------------------------
 -- Procedure
 -- ---------------------------------------------------------------------------
-CREATE OR REPLACE PROCEDURE `cartobq.raquet.RASTER_ALGEBRA`(
+CREATE OR REPLACE PROCEDURE `carto-public-resources.raquet.RASTER_ALGEBRA`(
     inputs ARRAY<STRING>,
     expression STRING,
     output_table STRING,
@@ -154,16 +154,16 @@ BEGIN
     END WHILE;
 
     -- Validate everything before creating anything (no output on failure)
-    SET plan = `cartobq.raquet.__RASTER_ALGEBRA_PLAN`(expression, metadatas, options);
+    SET plan = `carto-public-resources.raquet.__RASTER_ALGEBRA_PLAN`(expression, metadatas, options);
 
     -- Fails if the output table already exists
-    EXECUTE IMMEDIATE `cartobq.raquet.__RASTER_ALGEBRA_SQL`(plan, inputs, output_table, 'cartobq.raquet');
+    EXECUTE IMMEDIATE `carto-public-resources.raquet.__RASTER_ALGEBRA_SQL`(plan, inputs, output_table, 'carto-public-resources.raquet');
 
     -- Metadata row: aggregate tile stats (cheap), then a single-row INSERT.
     -- On failure the incomplete output is removed.
     BEGIN
-        EXECUTE IMMEDIATE `cartobq.raquet.__RASTER_ALGEBRA_STATS_SQL`(plan, output_table) INTO stats;
-        EXECUTE IMMEDIATE `cartobq.raquet.__RASTER_ALGEBRA_METADATA_INSERT_SQL`(plan, stats, inputs, output_table);
+        EXECUTE IMMEDIATE `carto-public-resources.raquet.__RASTER_ALGEBRA_STATS_SQL`(plan, output_table) INTO stats;
+        EXECUTE IMMEDIATE `carto-public-resources.raquet.__RASTER_ALGEBRA_METADATA_INSERT_SQL`(plan, stats, inputs, output_table);
     EXCEPTION WHEN ERROR THEN
         EXECUTE IMMEDIATE FORMAT('DROP TABLE IF EXISTS `%s`', REPLACE(output_table, '`', ''));
         RAISE USING MESSAGE = FORMAT('RASTER_ALGEBRA: %s', @@error.message);

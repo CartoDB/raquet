@@ -30,7 +30,7 @@ RaQuet achieves significant compression compared to source formats, especially f
 
 ## DuckDB vs BigQuery (Small Dataset)
 
-We benchmarked both RaQuet implementations using [TCI.parquet](https://storage.googleapis.com/raquet_demo_data/TCI.parquet) (Sentinel-2 True Color imagery, 261 MB, 3,225 tiles across zoom levels 7-14).
+We benchmarked both RaQuet implementations using [TCI.parquet](https://storage.googleapis.com/carto-public-resources-raquet-data/TCI.parquet) (Sentinel-2 True Color imagery, 261 MB, 3,225 tiles across zoom levels 7-14).
 
 ### Query Performance
 
@@ -273,7 +273,7 @@ DuckDB processes RaQuet files with streaming execution:
 ```sql
 -- This doesn't load the entire file into memory
 SELECT AVG(ST_RasterSummaryStat(block, band_1, 'mean', metadata))
-FROM read_raquet('https://storage.googleapis.com/raquet_demo_data/world_elevation.parquet');
+FROM read_raquet('https://storage.googleapis.com/carto-public-resources-raquet-data/world_elevation.parquet');
 ```
 
 ### Block-Level Processing

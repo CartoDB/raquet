@@ -13,7 +13,7 @@
 --   - JPEG compression: SUPPORTED (via jpeg_decoder.js)
 --   - WebP compression: NOT YET SUPPORTED
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.RAQUET_DECODE_BAND`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.RAQUET_DECODE_BAND`(
     band BYTES,
     metadata STRING,
     band_index INT64
@@ -22,9 +22,9 @@ RETURNS ARRAY<FLOAT64>
 LANGUAGE js
 OPTIONS (
     library = [
-        "gs://cartobq-raquet-libs/raquet_lib.js",
-        "gs://cartobq-raquet-libs/raquet_inflate.js",
-        "gs://cartobq-raquet-libs/jpeg_decoder.js"
+        "gs://carto-public-resources-raquet-libs/raquet_lib.js",
+        "gs://carto-public-resources-raquet-libs/raquet_inflate.js",
+        "gs://carto-public-resources-raquet-libs/jpeg_decoder.js"
     ]
 )
 AS r"""

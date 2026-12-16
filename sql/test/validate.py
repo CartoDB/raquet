@@ -12,7 +12,7 @@ Usage:
     python validate.py --list                   # List all available tests
 
 Environment variables (override defaults):
-    RAQUET_BQ_DATASET       BigQuery dataset (default: cartobq.raquet)
+    RAQUET_BQ_DATASET       BigQuery dataset (default: carto-public-resources.raquet)
     RAQUET_BQ_TABLE         BigQuery table (default: spain_solar_gcs)
     RAQUET_SF_CONNECTION    Snowflake connection (default: raquet)
     RAQUET_SF_DATABASE      Snowflake database (default: RAQUET_DB)
@@ -65,7 +65,7 @@ def get_platform_configs():
             name='BigQuery',
             key='bq',
             connection_args={
-                'dataset': os.environ.get('RAQUET_BQ_DATASET', 'cartobq.raquet'),
+                'dataset': os.environ.get('RAQUET_BQ_DATASET', 'carto-public-resources.raquet'),
                 'table': os.environ.get('RAQUET_BQ_TABLE', 'spain_solar_gcs'),
             }
         ),

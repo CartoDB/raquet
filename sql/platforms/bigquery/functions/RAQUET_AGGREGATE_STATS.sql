@@ -26,15 +26,15 @@
 --     metadata m
 -- ),
 -- tile_stats AS (
---     SELECT `cartobq.raquet.ST_RASTERSUMMARYSTATS`(r.band_1, m.metadata, 0) AS stats
+--     SELECT `carto-public-resources.raquet.ST_RASTERSUMMARYSTATS`(r.band_1, m.metadata, 0) AS stats
 --     FROM `project.dataset.raster` r
 --     JOIN region_blocks rb ON r.block = rb.block
 --     CROSS JOIN metadata m
 -- )
--- SELECT `cartobq.raquet.RAQUET_AGGREGATE_STATS`(ARRAY_AGG(stats)) AS region_stats
+-- SELECT `carto-public-resources.raquet.RAQUET_AGGREGATE_STATS`(ARRAY_AGG(stats)) AS region_stats
 -- FROM tile_stats;
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.RAQUET_AGGREGATE_STATS`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.RAQUET_AGGREGATE_STATS`(
     stats_array ARRAY<STRUCT<count INT64, sum FLOAT64, mean FLOAT64, min FLOAT64, max FLOAT64, stddev FLOAT64>>
 )
 RETURNS STRUCT<count INT64, sum FLOAT64, mean FLOAT64, min FLOAT64, max FLOAT64, stddev FLOAT64>

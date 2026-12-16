@@ -90,8 +90,8 @@ JPEG compression is now fully supported using a pure JavaScript decoder (`jpeg_d
 -- JPEG compressed data: same syntax, compression auto-detected from metadata
 SELECT
     block,
-    `cartobq.raquet.RAQUET_PIXEL`(pixels, metadata, 0, 100, 100) AS red,
-    `cartobq.raquet.ST_RASTERSUMMARYSTATS`(pixels, metadata, 0) AS red_stats
+    `carto-public-resources.raquet.RAQUET_PIXEL`(pixels, metadata, 0, 100, 100) AS red,
+    `carto-public-resources.raquet.ST_RASTERSUMMARYSTATS`(pixels, metadata, 0) AS red_stats
 FROM `project.dataset.jpeg_raster`
 WHERE block != 0;
 ```
@@ -111,10 +111,10 @@ Test files are available at:
 
 | Format | File | Size | GCS URL |
 |--------|------|------|---------|
-| Sequential + gzip (baseline) | tci_sequential_gzip.parquet | 256 MB | gs://raquet_demo_data/experimental/tci_sequential_gzip.parquet |
-| Interleaved + gzip | tci_interleaved_gzip.parquet | 286 MB | gs://raquet_demo_data/experimental/tci_interleaved_gzip.parquet |
-| Interleaved + JPEG | tci_interleaved_jpeg.parquet | 27 MB | gs://raquet_demo_data/experimental/tci_interleaved_jpeg.parquet |
-| Interleaved + WebP | tci_interleaved_webp.parquet | 17 MB | gs://raquet_demo_data/experimental/tci_interleaved_webp.parquet |
+| Sequential + gzip (baseline) | tci_sequential_gzip.parquet | 256 MB | gs://carto-public-resources-raquet-data/experimental/tci_sequential_gzip.parquet |
+| Interleaved + gzip | tci_interleaved_gzip.parquet | 286 MB | gs://carto-public-resources-raquet-data/experimental/tci_interleaved_gzip.parquet |
+| Interleaved + JPEG | tci_interleaved_jpeg.parquet | 27 MB | gs://carto-public-resources-raquet-data/experimental/tci_interleaved_jpeg.parquet |
+| Interleaved + WebP | tci_interleaved_webp.parquet | 17 MB | gs://carto-public-resources-raquet-data/experimental/tci_interleaved_webp.parquet |
 
 All files contain the same Sentinel-2 TCI imagery (Sudan/Nile region, 10980×10980 pixels, 3 bands RGB uint8).
 
@@ -152,9 +152,9 @@ WHERE block != 0;
 -- Read from interleaved data (pass 'pixels' column instead of band_N)
 SELECT
     block,
-    `cartobq.raquet.RAQUET_PIXEL`(pixels, metadata, 0, 100, 100) AS red,
-    `cartobq.raquet.RAQUET_PIXEL`(pixels, metadata, 1, 100, 100) AS green,
-    `cartobq.raquet.RAQUET_PIXEL`(pixels, metadata, 2, 100, 100) AS blue
+    `carto-public-resources.raquet.RAQUET_PIXEL`(pixels, metadata, 0, 100, 100) AS red,
+    `carto-public-resources.raquet.RAQUET_PIXEL`(pixels, metadata, 1, 100, 100) AS green,
+    `carto-public-resources.raquet.RAQUET_PIXEL`(pixels, metadata, 2, 100, 100) AS blue
 FROM `project.dataset.interleaved_raster`
 WHERE block != 0
 LIMIT 10;

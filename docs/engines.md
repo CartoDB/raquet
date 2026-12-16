@@ -58,7 +58,7 @@ LOAD raquet;
 
 SELECT
     ST_RasterValue(block, band_1, ST_Point(-3.7038, 40.4168), metadata) AS elevation_meters
-FROM read_raquet_at('https://storage.googleapis.com/raquet_demo_data/world_elevation.parquet', -3.7038, 40.4168);
+FROM read_raquet_at('https://storage.googleapis.com/carto-public-resources-raquet-data/world_elevation.parquet', -3.7038, 40.4168);
 ```
 
 **Region Statistics — Solar potential in a region:**
@@ -72,7 +72,7 @@ SELECT (ST_RegionStats(
     metadata
 )).*
 FROM read_raquet(
-    'https://storage.googleapis.com/raquet_demo_data/world_solar_pvout.parquet',
+    'https://storage.googleapis.com/carto-public-resources-raquet-data/world_solar_pvout.parquet',
     'POLYGON((-4 40, -3 40, -3 41, -4 41, -4 40))'::GEOMETRY
 );
 ```
@@ -85,7 +85,7 @@ LOAD raquet;
 SELECT
     YEAR(time_ts) AS year,
     AVG((ST_RasterSummaryStats(band_1, metadata)).mean) AS avg_sst
-FROM read_raquet('https://storage.googleapis.com/raquet_demo_data/cfsr_sst.parquet')
+FROM read_raquet('https://storage.googleapis.com/carto-public-resources-raquet-data/cfsr_sst.parquet')
 GROUP BY YEAR(time_ts)
 ORDER BY year;
 ```
@@ -109,7 +109,7 @@ RaQuet files work as standard Parquet even without the extension, but you need t
 ```sql
 -- Basic query (no extension needed, manual metadata filtering)
 SELECT *
-FROM read_parquet('https://storage.googleapis.com/raquet_demo_data/world_elevation.parquet')
+FROM read_parquet('https://storage.googleapis.com/carto-public-resources-raquet-data/world_elevation.parquet')
 WHERE block != 0
 LIMIT 10;
 
@@ -153,7 +153,7 @@ Query RaQuet files in BigQuery using [CARTO Analytics Toolbox](https://carto.com
 CREATE EXTERNAL TABLE `project.dataset.elevation`
 OPTIONS (
   format = 'PARQUET',
-  uris = ['gs://raquet_demo_data/world_elevation.parquet']
+  uris = ['gs://carto-public-resources-raquet-data/world_elevation.parquet']
 );
 ```
 
@@ -189,7 +189,7 @@ Query RaQuet files in Snowflake using [CARTO Analytics Toolbox](https://carto.co
 ```sql
 -- Create stage for external data
 CREATE STAGE raquet_stage
-  URL = 'gcs://raquet_demo_data/'
+  URL = 'gcs://carto-public-resources-raquet-data/'
   FILE_FORMAT = (TYPE = PARQUET);
 
 -- Query directly from stage
@@ -219,7 +219,7 @@ Query RaQuet files in Databricks using Spark's native Parquet support plus [CART
 
 ```python
 # Read from cloud storage
-df = spark.read.parquet("gs://raquet_demo_data/world_elevation.parquet")
+df = spark.read.parquet("gs://carto-public-resources-raquet-data/world_elevation.parquet")
 df.createOrReplaceTempView("elevation")
 ```
 
@@ -280,7 +280,7 @@ WHERE carto.RASTER_ST_INTERSECTS(block, ST_SetSRID(ST_MakePoint(-3.7038, 40.4168
 import pandas as pd
 
 # Read RaQuet file
-df = pd.read_parquet('https://storage.googleapis.com/raquet_demo_data/spain_solar_ghi.parquet')
+df = pd.read_parquet('https://storage.googleapis.com/carto-public-resources-raquet-data/spain_solar_ghi.parquet')
 
 # Get metadata
 metadata_row = df[df['block'] == 0].iloc[0]
@@ -296,7 +296,7 @@ data = df[df['block'] != 0]
 import polars as pl
 
 # Read RaQuet file
-df = pl.read_parquet('https://storage.googleapis.com/raquet_demo_data/spain_solar_ghi.parquet')
+df = pl.read_parquet('https://storage.googleapis.com/carto-public-resources-raquet-data/spain_solar_ghi.parquet')
 
 # Get metadata
 metadata = df.filter(pl.col('block') == 0).select('metadata').item()

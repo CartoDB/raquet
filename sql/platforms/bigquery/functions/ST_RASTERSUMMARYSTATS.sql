@@ -24,7 +24,7 @@
 -- Both work with RAQUET_AGGREGATE_STATS for region aggregation.
 --
 -- Usage with pre-computed stats (RaQuet files with tile_statistics):
---   SELECT `cartobq.raquet.ST_RASTERSUMMARYSTATS`(
+--   SELECT `carto-public-resources.raquet.ST_RASTERSUMMARYSTATS`(
 --       band_1_count, band_1_sum, band_1_min, band_1_max, band_1_mean, band_1_stddev
 --   ) AS stats
 --   FROM `project.dataset.raster`
@@ -35,7 +35,7 @@
 --   - JPEG compression: SUPPORTED (via jpeg_decoder.js)
 --   - WebP compression: NOT YET SUPPORTED
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.ST_RASTERSUMMARYSTATS`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.ST_RASTERSUMMARYSTATS`(
     band BYTES,
     metadata STRING,
     band_index INT64
@@ -44,9 +44,9 @@ RETURNS STRUCT<count INT64, sum FLOAT64, mean FLOAT64, min FLOAT64, max FLOAT64,
 LANGUAGE js
 OPTIONS (
     library = [
-        "gs://cartobq-raquet-libs/raquet_lib.js",
-        "gs://cartobq-raquet-libs/raquet_inflate.js",
-        "gs://cartobq-raquet-libs/jpeg_decoder.js"
+        "gs://carto-public-resources-raquet-libs/raquet_lib.js",
+        "gs://carto-public-resources-raquet-libs/raquet_inflate.js",
+        "gs://carto-public-resources-raquet-libs/jpeg_decoder.js"
     ]
 )
 AS r"""
@@ -125,7 +125,7 @@ AS r"""
 
 -- 6-parameter overload: uses pre-computed tile statistics (no decompression)
 -- Returns the same STRUCT format as the 3-parameter version.
-CREATE OR REPLACE FUNCTION `cartobq.raquet.ST_RASTERSUMMARYSTATS`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.ST_RASTERSUMMARYSTATS`(
     band_count INT64,
     band_sum FLOAT64,
     band_min FLOAT64,

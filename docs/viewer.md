@@ -53,7 +53,7 @@ The viewer uses modern web technologies to query and render RaQuet files client-
 Pass a file URL directly:
 
 ```
-viewer.html?url=https://storage.googleapis.com/raquet_demo_data/spain_solar_ghi.parquet
+viewer.html?url=https://storage.googleapis.com/carto-public-resources-raquet-data/spain_solar_ghi.parquet
 ```
 
 ---
@@ -64,10 +64,10 @@ Try these example datasets:
 
 | Dataset | URL |
 |---------|-----|
-| Spain Solar GHI | [Load in Viewer]({{ site.baseurl }}/viewer.html?url=https://storage.googleapis.com/raquet_demo_data/spain_solar_ghi.parquet) |
-| World Elevation | [Load in Viewer]({{ site.baseurl }}/viewer.html?url=https://storage.googleapis.com/raquet_demo_data/world_elevation.parquet) |
-| World Solar PVOUT | [Load in Viewer]({{ site.baseurl }}/viewer.html?url=https://storage.googleapis.com/raquet_demo_data/world_solar_pvout.parquet) |
-| TCI (Sentinel-2) | [Load in Viewer]({{ site.baseurl }}/viewer.html?url=https://storage.googleapis.com/raquet_demo_data/TCI.parquet) |
+| Spain Solar GHI | [Load in Viewer]({{ site.baseurl }}/viewer.html?url=https://storage.googleapis.com/carto-public-resources-raquet-data/spain_solar_ghi.parquet) |
+| World Elevation | [Load in Viewer]({{ site.baseurl }}/viewer.html?url=https://storage.googleapis.com/carto-public-resources-raquet-data/world_elevation.parquet) |
+| World Solar PVOUT | [Load in Viewer]({{ site.baseurl }}/viewer.html?url=https://storage.googleapis.com/carto-public-resources-raquet-data/world_solar_pvout.parquet) |
+| TCI (Sentinel-2) | [Load in Viewer]({{ site.baseurl }}/viewer.html?url=https://storage.googleapis.com/carto-public-resources-raquet-data/TCI.parquet) |
 
 ---
 
