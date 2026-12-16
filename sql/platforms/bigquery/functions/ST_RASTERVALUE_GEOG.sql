@@ -10,7 +10,7 @@
 --
 -- Returns: FLOAT64 - The pixel value at the point
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.ST_RASTERVALUE_GEOG`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.ST_RASTERVALUE_GEOG`(
     block INT64,
     band BYTES,
     point GEOGRAPHY,
@@ -19,7 +19,7 @@ CREATE OR REPLACE FUNCTION `cartobq.raquet.ST_RASTERVALUE_GEOG`(
 )
 RETURNS FLOAT64
 AS (
-    `cartobq.raquet.ST_RASTERVALUE`(
+    `carto-public-resources.raquet.ST_RASTERVALUE`(
         block,
         band,
         ST_X(point),

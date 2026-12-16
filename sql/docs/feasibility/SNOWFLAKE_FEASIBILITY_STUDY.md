@@ -241,8 +241,8 @@ RETURNS FLOAT64
 LANGUAGE js
 OPTIONS (
     library = [
-        "gs://cartobq-raquet-libs/raquet_lib.js",
-        "gs://cartobq-raquet-libs/raquet_inflate.js"
+        "gs://carto-public-resources-raquet-libs/raquet_lib.js",
+        "gs://carto-public-resources-raquet-libs/raquet_inflate.js"
     ]
 )
 AS r"""

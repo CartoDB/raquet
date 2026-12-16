@@ -21,12 +21,12 @@
 -- Returns: INT64 - The resolved zoom level
 --
 -- Usage:
---   SELECT `cartobq.raquet.__RAQUET_RESOLVE_ZOOM`('auto', geom, metadata, 50);
---   SELECT `cartobq.raquet.__RAQUET_RESOLVE_ZOOM`('5', geom, metadata, 50);
---   SELECT `cartobq.raquet.__RAQUET_RESOLVE_ZOOM`('min', geom, metadata, 50);
---   SELECT `cartobq.raquet.__RAQUET_RESOLVE_ZOOM`('max', geom, metadata, 50);
+--   SELECT `carto-public-resources.raquet.__RAQUET_RESOLVE_ZOOM`('auto', geom, metadata, 50);
+--   SELECT `carto-public-resources.raquet.__RAQUET_RESOLVE_ZOOM`('5', geom, metadata, 50);
+--   SELECT `carto-public-resources.raquet.__RAQUET_RESOLVE_ZOOM`('min', geom, metadata, 50);
+--   SELECT `carto-public-resources.raquet.__RAQUET_RESOLVE_ZOOM`('max', geom, metadata, 50);
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.__RAQUET_RESOLVE_ZOOM`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.__RAQUET_RESOLVE_ZOOM`(
     resolution STRING,
     geometry GEOGRAPHY,
     metadata STRING,
@@ -54,7 +54,7 @@ AS (
         THEN CAST(JSON_VALUE(metadata, '$.tiling.max_zoom') AS INT64)
 
         -- 'auto' or NULL: compute optimal zoom based on query area size
-        ELSE `cartobq.raquet.__RAQUET_AUTO_ZOOM`(
+        ELSE `carto-public-resources.raquet.__RAQUET_AUTO_ZOOM`(
             geometry,
             CAST(JSON_VALUE(metadata, '$.tiling.min_zoom') AS INT64),
             CAST(JSON_VALUE(metadata, '$.tiling.max_zoom') AS INT64),

@@ -14,11 +14,11 @@
 -- Note: y=0 is the top (north) of the block, y=255 is the bottom (south)
 --
 -- Usage:
---   SELECT `cartobq.raquet.RAQUET_PIXEL_GEOGRAPHY`(block, 128, 128) AS pixel_center
+--   SELECT `carto-public-resources.raquet.RAQUET_PIXEL_GEOGRAPHY`(block, 128, 128) AS pixel_center
 --   FROM raster_table
 --   WHERE block != 0
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.RAQUET_PIXEL_GEOGRAPHY`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.RAQUET_PIXEL_GEOGRAPHY`(
     block INT64,
     x INT64,
     y INT64

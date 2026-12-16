@@ -72,11 +72,11 @@ Try these example RaQuet files — query them directly from cloud storage:
 
 | Dataset | Source | Source Size | RaQuet Size | URL |
 |---------|--------|-------------|-------------|-----|
-| **World Elevation** | AAIGrid | 3.2 GB | 805 MB | [world_elevation.parquet](https://storage.googleapis.com/raquet_demo_data/world_elevation.parquet) |
-| **World Solar PVOUT** | AAIGrid | 2.8 GB | 255 MB | [world_solar_pvout.parquet](https://storage.googleapis.com/raquet_demo_data/world_solar_pvout.parquet) |
-| **CFSR SST** | NetCDF | 854 MB | 75 MB | [cfsr_sst.parquet](https://storage.googleapis.com/raquet_demo_data/cfsr_sst.parquet) |
-| **TCI (Sentinel-2)** | GeoTIFF | 224 MB | 256 MB | [TCI.parquet](https://storage.googleapis.com/raquet_demo_data/TCI.parquet) |
-| **Spain Solar GHI** | GeoTIFF | — | 15 MB | [spain_solar_ghi.parquet](https://storage.googleapis.com/raquet_demo_data/spain_solar_ghi.parquet) |
+| **World Elevation** | AAIGrid | 3.2 GB | 805 MB | [world_elevation.parquet](https://storage.googleapis.com/carto-public-resources-raquet-data/world_elevation.parquet) |
+| **World Solar PVOUT** | AAIGrid | 2.8 GB | 255 MB | [world_solar_pvout.parquet](https://storage.googleapis.com/carto-public-resources-raquet-data/world_solar_pvout.parquet) |
+| **CFSR SST** | NetCDF | 854 MB | 75 MB | [cfsr_sst.parquet](https://storage.googleapis.com/carto-public-resources-raquet-data/cfsr_sst.parquet) |
+| **TCI (Sentinel-2)** | GeoTIFF | 224 MB | 256 MB | [TCI.parquet](https://storage.googleapis.com/carto-public-resources-raquet-data/TCI.parquet) |
+| **Spain Solar GHI** | GeoTIFF | — | 15 MB | [spain_solar_ghi.parquet](https://storage.googleapis.com/carto-public-resources-raquet-data/spain_solar_ghi.parquet) |
 
 Data sources: [Global Solar Atlas](https://globalsolaratlas.info/), [Copernicus Sentinel-2](https://sentinel.esa.int/), [CFSR Reanalysis](https://rda.ucar.edu/datasets/ds093.0/)
 
@@ -91,7 +91,7 @@ LOAD raquet;
 
 SELECT
     ST_RasterValue(block, band_1, ST_Point(-3.7038, 40.4168), metadata) AS elevation_meters
-FROM read_raquet_at('https://storage.googleapis.com/raquet_demo_data/world_elevation.parquet', -3.7038, 40.4168);
+FROM read_raquet_at('https://storage.googleapis.com/carto-public-resources-raquet-data/world_elevation.parquet', -3.7038, 40.4168);
 ```
 
 ### Sum Solar Potential in a Region
@@ -105,7 +105,7 @@ SELECT (ST_RegionStats(
     metadata
 )).*
 FROM read_raquet(
-    'https://storage.googleapis.com/raquet_demo_data/world_solar_pvout.parquet',
+    'https://storage.googleapis.com/carto-public-resources-raquet-data/world_solar_pvout.parquet',
     'POLYGON((-4 40, -3 40, -3 41, -4 41, -4 40))'::GEOMETRY
 );
 ```
@@ -118,7 +118,7 @@ LOAD raquet;
 SELECT
     YEAR(time_ts) AS year,
     AVG((ST_RasterSummaryStats(band_1, metadata)).mean) AS avg_sst
-FROM read_raquet('https://storage.googleapis.com/raquet_demo_data/cfsr_sst.parquet')
+FROM read_raquet('https://storage.googleapis.com/carto-public-resources-raquet-data/cfsr_sst.parquet')
 GROUP BY YEAR(time_ts)
 ORDER BY year;
 ```

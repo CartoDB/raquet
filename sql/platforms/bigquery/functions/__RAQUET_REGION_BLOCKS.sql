@@ -17,7 +17,7 @@
 --   -- Default (intersects, matches DuckDB behavior):
 --   SELECT t.*
 --   FROM `table` t
---   JOIN `cartobq.raquet.__RAQUET_REGION_BLOCKS`(
+--   JOIN `carto-public-resources.raquet.__RAQUET_REGION_BLOCKS`(
 --       ST_GEOGFROMTEXT('POLYGON(...)'),
 --       17, 17
 --   ) rb ON t.block = rb.block
@@ -25,13 +25,13 @@
 --   -- With explicit mode:
 --   SELECT t.*
 --   FROM `table` t
---   JOIN `cartobq.raquet.__RAQUET_REGION_BLOCKS`(
+--   JOIN `carto-public-resources.raquet.__RAQUET_REGION_BLOCKS`(
 --       ST_GEOGFROMTEXT('POLYGON(...)'),
 --       17, 17, 'center'
 --   ) rb ON t.block = rb.block
 
 -- 3-parameter version: intersects mode (default, matches DuckDB)
-CREATE OR REPLACE TABLE FUNCTION `cartobq.raquet.__RAQUET_REGION_BLOCKS`(
+CREATE OR REPLACE TABLE FUNCTION `carto-public-resources.raquet.__RAQUET_REGION_BLOCKS`(
     geom GEOGRAPHY,
     min_zoom INT64,
     max_zoom INT64
@@ -43,7 +43,7 @@ AS (
 );
 
 -- 4-parameter version: user-specified mode ('center', 'intersects', 'contains')
-CREATE OR REPLACE TABLE FUNCTION `cartobq.raquet.__RAQUET_REGION_BLOCKS`(
+CREATE OR REPLACE TABLE FUNCTION `carto-public-resources.raquet.__RAQUET_REGION_BLOCKS`(
     geom GEOGRAPHY,
     min_zoom INT64,
     max_zoom INT64,

@@ -47,7 +47,7 @@ deploy_bigquery() {
 
     # Parse BigQuery-specific arguments
     local GCS_BUCKET="${RAQUET_GCS_BUCKET:-}"
-    local DATASET="${RAQUET_BQ_DATASET:-cartobq.raquet}"
+    local DATASET="${RAQUET_BQ_DATASET:-carto-public-resources.raquet}"
 
     shift # remove 'bigquery' from args
     while [[ $# -gt 0 ]]; do
@@ -106,8 +106,8 @@ deploy_bigquery() {
             exit 1
         fi
         log_info "  Deploying: $filename"
-        sed -e "s|gs://cartobq-raquet-libs|$GCS_BUCKET|g" \
-            -e "s|cartobq\.raquet|$DATASET|g" \
+        sed -e "s|gs://carto-public-resources-raquet-libs|$GCS_BUCKET|g" \
+            -e "s|carto-public-resources\.raquet|$DATASET|g" \
             "$SQL_DIR/$filename" | bq query --use_legacy_sql=false
     done
 
@@ -298,9 +298,9 @@ def test_st_rastersummarystats():
 
     # BigQuery
     bq_result = run_bigquery("""
-        WITH meta AS (SELECT metadata FROM `cartobq.raquet.spain_solar_gcs` WHERE block = 0)
+        WITH meta AS (SELECT metadata FROM `carto-public-resources.raquet.spain_solar_gcs` WHERE block = 0)
         SELECT (ST_RASTERSUMMARYSTATS(band_1, m.metadata, 0)).count as count
-        FROM `cartobq.raquet.spain_solar_gcs` t, meta m
+        FROM `carto-public-resources.raquet.spain_solar_gcs` t, meta m
         WHERE t.block = 5202783469519765503
     """)
 

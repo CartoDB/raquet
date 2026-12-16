@@ -73,7 +73,7 @@ Yes! RaQuet files are standard Parquet files. You can query them with any Parque
 ```sql
 -- Basic Parquet query (no extension, manual metadata filtering)
 SELECT *
-FROM read_parquet('https://storage.googleapis.com/raquet_demo_data/world_elevation.parquet')
+FROM read_parquet('https://storage.googleapis.com/carto-public-resources-raquet-data/world_elevation.parquet')
 WHERE block != 0
 LIMIT 10;
 

@@ -20,7 +20,7 @@
 --
 -- Returns: INT64 - Recommended zoom level
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.__RAQUET_AUTO_ZOOM`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.__RAQUET_AUTO_ZOOM`(
     geometry GEOGRAPHY,
     min_zoom INT64,
     max_zoom INT64,

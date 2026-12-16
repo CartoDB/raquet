@@ -17,7 +17,7 @@
 --   - JPEG compression: SUPPORTED (via jpeg_decoder.js)
 --   - WebP compression: NOT YET SUPPORTED
 
-CREATE OR REPLACE FUNCTION `cartobq.raquet.ST_NORMALIZEDDIFFERENCESTATS`(
+CREATE OR REPLACE FUNCTION `carto-public-resources.raquet.ST_NORMALIZEDDIFFERENCESTATS`(
     band1 BYTES,
     band2 BYTES,
     metadata STRING,
@@ -28,9 +28,9 @@ RETURNS STRUCT<count INT64, mean FLOAT64, min FLOAT64, max FLOAT64, stddev FLOAT
 LANGUAGE js
 OPTIONS (
     library = [
-        "gs://cartobq-raquet-libs/raquet_lib.js",
-        "gs://cartobq-raquet-libs/raquet_inflate.js",
-        "gs://cartobq-raquet-libs/jpeg_decoder.js"
+        "gs://carto-public-resources-raquet-libs/raquet_lib.js",
+        "gs://carto-public-resources-raquet-libs/raquet_inflate.js",
+        "gs://carto-public-resources-raquet-libs/jpeg_decoder.js"
     ]
 )
 AS r"""
