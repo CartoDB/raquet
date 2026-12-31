@@ -12,7 +12,7 @@ Usage:
 Setup (Snowflake):
     -- Create table from partitioned GCS files
     CREATE OR REPLACE STAGE raquet_15gb_stage
-        URL = 'gcs://cartobq-raquet-libs/raquet-benchmark/15gb/slope_partitioned/'
+        URL = 'gcs://<bucket>/raquet-benchmark/15gb/slope_partitioned/'
         FILE_FORMAT = (TYPE = PARQUET BINARY_AS_TEXT = FALSE);
 
     COPY INTO SLOPE_15GB FROM @raquet_15gb_stage
@@ -23,7 +23,7 @@ Setup (BigQuery):
     -- Load from GCS
     bq load --source_format=PARQUET \\
         yourproject:raquet.slope_15gb \\
-        'gs://cartobq-raquet-libs/raquet-benchmark/15gb/slope_partitioned/*.parquet'
+        'gs://<bucket>/raquet-benchmark/15gb/slope_partitioned/*.parquet'
 """
 
 import argparse
@@ -47,7 +47,7 @@ SF_TABLE = f"{SF_DATABASE}.{SF_SCHEMA}.SLOPE_15GB"
 SF_FN = f"{SF_DATABASE}.{SF_SCHEMA}"
 
 # BigQuery
-BQ_PROJECT = os.environ.get("RAQUET_BQ_PROJECT", "cartobq")
+BQ_PROJECT = os.environ.get("RAQUET_BQ_PROJECT", "")
 BQ_DATASET = os.environ.get("RAQUET_BQ_DATASET", "raquet")
 BQ_TABLE = f"`{BQ_PROJECT}.{BQ_DATASET}.slope_15gb`"
 BQ_FN = f"`{BQ_PROJECT}.{BQ_DATASET}`"
@@ -340,6 +340,9 @@ def main():
     args = parser.parse_args()
 
     num_runs = args.runs
+
+    if args.engine == "bigquery" and not BQ_PROJECT:
+        sys.exit("Set RAQUET_BQ_PROJECT to the project holding the raquet dataset")
 
     # Select engine
     if args.engine == "snowflake":

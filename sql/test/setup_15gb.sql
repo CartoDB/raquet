@@ -8,7 +8,7 @@
 
 -- 1. Create stage pointing to GCS partitioned files
 CREATE OR REPLACE STAGE RAQUET_DB.RAQUET.RAQUET_15GB_STAGE
-    URL = 'gcs://cartobq-raquet-libs/raquet-benchmark/15gb/slope_partitioned/'
+    URL = 'gcs://<bucket>/raquet-benchmark/15gb/slope_partitioned/'
     FILE_FORMAT = (TYPE = PARQUET BINARY_AS_TEXT = FALSE);
 
 -- 2. Check what's in the stage
@@ -43,19 +43,19 @@ ALTER TABLE RAQUET_DB.RAQUET.SLOPE_15GB CLUSTER BY (block);
 
 -- Option A: Load from GCS into native table
 -- bq load --source_format=PARQUET \
---     cartobq:raquet.slope_15gb \
---     'gs://cartobq-raquet-libs/raquet-benchmark/15gb/slope_partitioned/*.parquet'
+--     <project>:raquet.slope_15gb \
+--     'gs://<bucket>/raquet-benchmark/15gb/slope_partitioned/*.parquet'
 
 -- Option B: External table (reads directly from GCS, slower but no import needed)
--- CREATE OR REPLACE EXTERNAL TABLE `cartobq.raquet.slope_15gb_external`
+-- CREATE OR REPLACE EXTERNAL TABLE `<project>.raquet.slope_15gb_external`
 -- WITH PARTITION COLUMNS
 -- OPTIONS (
 --   format = 'PARQUET',
---   uris = ['gs://cartobq-raquet-libs/raquet-benchmark/15gb/slope_partitioned/*.parquet']
+--   uris = ['gs://<bucket>/raquet-benchmark/15gb/slope_partitioned/*.parquet']
 -- );
 
 -- Verify
 -- SELECT COUNT(*) as total_rows,
 --        COUNTIF(block = 0) as metadata_rows,
 --        COUNTIF(block != 0) as data_rows
--- FROM `cartobq.raquet.slope_15gb`;
+-- FROM `<project>.raquet.slope_15gb`;

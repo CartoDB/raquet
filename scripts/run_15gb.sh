@@ -8,7 +8,8 @@ set -e
 VENV=".venv/bin"
 DATA_DIR="data/15gb"
 TILES_DIR="$DATA_DIR/dem_tiles"
-GCS_BUCKET="gs://cartobq-raquet-libs/raquet-benchmark/15gb"
+# GCS destination for the partitioned output, e.g. gs://<bucket>/raquet-benchmark/15gb
+GCS_BUCKET="${RAQUET_BENCH_GCS:?set RAQUET_BENCH_GCS to gs://<bucket>/raquet-benchmark/15gb}"
 
 # Expanded bbox: Northern Virginia + DC metro + parts of MD
 # Covers Loudoun, Fairfax, Prince William, Arlington, parts of Montgomery County MD
